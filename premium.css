@@ -1,0 +1,455 @@
+/* ==========================================================================
+   AANGAN ADVANCED REDESIGN — PREMIUM STYLESHEET (GSAP & LENIS SYNCHRONIZED)
+   Varying Section Transitions, Custom Cursors, 3D Grids, Luxury Spacing
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  /* Design Variables */
+  --gold-glow: rgba(227, 154, 22, 0.15);
+  --glass-bg: rgba(27, 43, 34, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 30px 70px -15px rgba(12, 20, 16, 0.6);
+  --ambient-spotlight: radial-gradient(circle 450px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(227, 154, 22, 0.08), transparent 70%);
+  
+  --display-font: 'Playfair Display', "Instrument Serif", Georgia, serif;
+  --body-font: 'Outfit', "Karla", sans-serif;
+  
+  /* Spacing */
+  --gutter: clamp(2rem, 7vw, 7rem);
+  --section-y: clamp(7rem, 13vw, 14rem);
+}
+
+/* ============================================
+   1. Preloader Screen (Luxury Entrance)
+   ============================================ */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--pine-deep);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+  will-change: transform;
+}
+
+#preloader.loaded {
+  transform: translateY(-100%);
+}
+
+.preloader-content {
+  text-align: center;
+  color: var(--paper);
+}
+
+.preloader-logo {
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: logoFadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+}
+
+.preloader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(246, 241, 231, 0.1);
+  border-top-color: var(--marigold);
+  border-radius: 50%;
+  animation: preloaderSpin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes logoFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   2. Scroll Engines & Scrollbar
+   ============================================ */
+html {
+  scroll-behavior: auto !important;
+}
+
+body {
+  overflow-anchor: none;
+}
+
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  background-color: var(--paper);
+}
+::-webkit-scrollbar-track {
+  background-color: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--ink-soft);
+  border: 2px solid var(--paper);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--marigold);
+}
+
+/* ============================================
+   3. Custom Interactive Magnetic Cursor
+   ============================================ */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--marigold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--marigold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s, border-color 0.35s;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pine-deep);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Cursor States */
+body.cursor-hovering-btn .custom-cursor { opacity: 0; }
+body.cursor-hovering-btn .custom-cursor-follower {
+  width: 58px;
+  height: 58px;
+  background-color: rgba(227, 154, 22, 0.95);
+  border-color: var(--marigold);
+}
+
+body.cursor-hovering-link .custom-cursor-follower {
+  width: 24px;
+  height: 24px;
+  background-color: rgba(227, 154, 22, 0.15);
+  border-color: var(--marigold);
+}
+
+body.cursor-hovering-dark .custom-cursor-follower {
+  border-color: var(--paper);
+}
+
+body.cursor-viewing .custom-cursor-follower {
+  width: 76px;
+  height: 76px;
+  background-color: rgba(246, 241, 231, 0.96);
+  border-color: var(--paper);
+}
+body.cursor-viewing .custom-cursor-follower::after {
+  content: 'VIEW';
+  color: var(--pine-deep);
+}
+body.cursor-viewing .custom-cursor { background-color: var(--pine-deep); }
+
+body.cursor-drag .custom-cursor-follower {
+  width: 76px;
+  height: 76px;
+  background-color: rgba(227, 154, 22, 0.96);
+  border-color: var(--marigold);
+}
+body.cursor-drag .custom-cursor-follower::after {
+  content: 'DRAG';
+  color: var(--pine-deep);
+}
+
+@media (max-width: 1024px) {
+  .custom-cursor, .custom-cursor-follower { display: none !important; }
+}
+
+/* ============================================
+   4. Section-Specific Image Transitions
+   ============================================ */
+/* A. Hero: Slow Zoom & Pan Reveal */
+.reveal-hero {
+  overflow: hidden;
+}
+.reveal-hero img {
+  transform: scale(1.15) translateY(10px);
+  will-change: transform;
+}
+
+/* B. About: Staggered Multi-Directional Wipes */
+.reveal-about-fig {
+  overflow: hidden;
+  position: relative;
+  will-change: clip-path;
+}
+.reveal-about-fig img {
+  will-change: transform;
+}
+
+/* C. Specials: Horizontal Curtain Wipe */
+.reveal-curtain-x {
+  overflow: hidden;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  will-change: clip-path;
+}
+.reveal-curtain-x img {
+  transform: scale(1.12);
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* D. Chef Section: Circular Lens Reveal */
+.reveal-lens {
+  overflow: hidden;
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path;
+}
+.reveal-lens img {
+  filter: blur(15px);
+  transform: scale(1.15);
+  transition: filter 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: filter, transform;
+}
+.reveal-lens.is-revealed img {
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+/* E. Gallery: Interactive Hover-Panning Tilt Cards */
+.reveal-tilt {
+  overflow: hidden;
+  position: relative;
+}
+.reveal-tilt img {
+  transform: scale(1.08);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* F. Parallax Scroll Backgrounds (Hero/Teaser) */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+}
+.parallax-img {
+  will-change: transform;
+}
+
+/* ============================================
+   5. Glassmorphism Design Overrides
+   ============================================ */
+/* Header Navigation glass */
+.header {
+  background: rgba(246, 241, 231, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(27, 43, 34, 0.05) !important;
+  transition: background 0.4s, border-color 0.4s !important;
+  will-change: transform;
+}
+
+.section--dark .header {
+  background: rgba(18, 32, 26, 0.4) !important;
+  border-bottom: 1px solid rgba(246, 241, 231, 0.06) !important;
+}
+
+.header.is-stuck {
+  background: rgba(246, 241, 231, 0.72) !important;
+  border-bottom-color: rgba(27, 43, 34, 0.1) !important;
+  box-shadow: 0 10px 30px -15px rgba(27, 43, 34, 0.08);
+}
+.section--dark .header.is-stuck {
+  background: rgba(18, 32, 26, 0.8) !important;
+  border-bottom-color: rgba(246, 241, 231, 0.1) !important;
+}
+
+/* Global modules styled as Glass */
+.drawer, .tabs, .hours-card, .rating-card, .special, .review, .space, .booking {
+  background: rgba(246, 241, 231, 0.6) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(27, 43, 34, 0.06) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 30px -10px rgba(27, 43, 34, 0.08) !important;
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.section--dark .drawer,
+.section--dark .hours-card,
+.section--dark .rating-card,
+.section--dark .special,
+.section--dark .review,
+.section--dark .space,
+.section--dark .booking {
+  background: rgba(27, 43, 34, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.booking {
+  padding: clamp(2rem, 5vw, 4rem) !important;
+  border-radius: 8px !important;
+}
+
+.special:hover, .review:hover, .space:hover {
+  border-color: rgba(227, 154, 22, 0.3) !important;
+  box-shadow: 0 20px 45px -15px rgba(227, 154, 22, 0.12) !important;
+  transform: translateY(-5px) !important;
+}
+
+/* ============================================
+   6. Staggered 3D Cards & Ambient Lighting
+   ============================================ */
+/* 3D Entry perspective container */
+.stagger-3d-container {
+  perspective: 1200px;
+}
+
+.stagger-3d-card {
+  transform: rotateX(12deg) translateY(60px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ambient-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--ambient-spotlight);
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: plus-lighter;
+}
+
+/* Typography & Layout Spacing */
+body {
+  font-family: var(--body-font) !important;
+}
+h1, h2, h3, h4 {
+  font-family: var(--display-font) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.02em !important;
+}
+.hero h1 {
+  font-size: clamp(3.2rem, 8.2vw, 7.8rem) !important;
+  line-height: 0.95 !important;
+}
+.section h2 {
+  font-size: clamp(2.4rem, 6vw, 4.8rem) !important;
+}
+.wrap {
+  max-width: 1440px !important;
+}
+.section {
+  padding-block: var(--section-y) !important;
+}
+
+/* Splits reveals typography style */
+.split-char-wrapper {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+.split-char {
+  display: inline-block;
+  transform: translateY(105%);
+  will-change: transform;
+}
+
+/* Menu sticky tab bar adjustments */
+.tabs.glass-panel {
+  position: sticky !important;
+  top: 90px !important;
+  z-index: 45 !important;
+  background: rgba(246, 241, 231, 0.7) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(27, 43, 34, 0.05) !important;
+  margin-bottom: 4rem !important;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  background-color: var(--marigold);
+  z-index: 999999;
+  width: 0%;
+  will-change: width;
+}
+
+/* ============================================
+   7. Banner Background Image Styling
+   ============================================ */
+.banner {
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--pine-deep) !important;
+  color: var(--paper) !important;
+  padding-block: clamp(5rem, 10vw, 8.5rem) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.banner__media {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  background: var(--pine-deep) !important;
+}
+
+.banner__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  opacity: 0.82 !important;
+  will-change: transform;
+}
+
+.banner__media::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(90deg, rgba(18, 32, 26, 0.85) 0%, rgba(18, 32, 26, 0.45) 30%, rgba(18, 32, 26, 0.05) 80%) !important;
+  z-index: 1 !important;
+}
+
+.banner .wrap {
+  position: relative !important;
+  z-index: 2 !important;
+}
